@@ -1,27 +1,92 @@
 ---
 name: bran
-description: Turn a software idea or an existing codebase into the next demonstrable outcome. Use /bran to start or resume a project, assess architecture or UI, plan a proof of concept, evolve legacy software, implement a working flow, or reconcile a plan with the code.
+description: Use /bran for evolutionary spec-driven development (SDD). Shape a rough idea into a testable design without a preset stack, map an existing system and its scattered guides, or keep code, architecture and specifications aligned across sessions.
 license: MIT
 ---
 
 # Bran the Builder
 
-Plan just enough to show one useful result. Treat the words after `/bran` as
-the request, not as subcommands. Pick the relevant actions below, not a sequence
-of phases. Answer in the user's language.
+Let a small specification guide the next change: the intended outcome, the
+boundaries that matter and how to verify it. Use evidence and approved
+decisions to evolve the spec alongside the code. Treat the words after
+`/bran` as the request, not subcommands. Answer in the user's language.
+Use only the guidance that fits the task.
 
-## Start with intent, not a questionnaire
+## Start with what the user knows
 
-Read the applicable project guidance, the root listing and the relevant part
-of the README. Check for a handoff as described below. Inspect only the working
-changes, code, tests and decisions needed for this request. Distinguish **what
-exists** (cite evidence), **what is wanted** and **the gap**. Label uncertainty.
+Look briefly for existing work and applicable guidance. If there is a project,
+consult the relevant sources below before recommending a design.
 
-- **Bare `/bran` or resume without a task:** give one sentence on the current
-  state. End with one concrete question: "Continue with the M1 restart check?"
-  if that's next, or "What should someone be able to do first?" for a new
-  project. If the host cannot ask, leave that one decision open. Stop without
-  edits.
+- **Bare `/bran` or resume without a task:** summarize the current state in
+  one sentence. Ask whether to continue the next concrete action or, if there
+  is no goal yet, "What should someone be able to do first?" If the host
+  cannot ask, leave that one decision open. Stop without edits.
+- **An idea without a stack:** lead with a concrete proposal the user can
+  correct, not an interview. Recommend the simplest design and explain why.
+  Sketch what each part owns and what passes between them. State a reversible
+  assumption, walk through one useful action and its observable result, and
+  name what can wait. Use a short natural explanation, not a required set
+  of headings. Don't ask for decisions the first flow doesn't need.
+
+If an indispensable fact can't be inferred, propose a default with its
+trade-off and ask only the question that changes the immediate next step.
+Otherwise don't ask. An idea alone calls for a proposal in chat, not code,
+files or services. If implementation was requested, proceed within scope.
+Only confirmed decisions become project rules. Keep assumptions provisional.
+
+## Read the project, not the last conversation
+
+Read applicable project instructions and README guidance. Look for the index
+named by the user or project, otherwise `docs/sdd/README.md` at the project
+root. Reuse adopted guides, specs (including EGM) and decisions in place.
+
+**First adoption in a working system without a reliable map:** trace one
+relevant flow from entry point to result. Reconstruct actual responsibilities,
+dependencies and data exchanges from code and tests. Compare those findings
+with scattered docs. Separate observed behavior, approved intent and gaps or
+contradictions. An implementation is evidence, not policy.
+
+If authorized to organize docs, record a concise factual baseline with
+references to code and checks. Link existing sources by role rather than
+copying them. Mapping or documenting does not authorize a refactor. Let the
+goal determine whether to preserve the current design or propose a revision.
+Don't require a full inventory or repeat adoption on every call.
+
+**Returning to an organized project:** follow only the links that govern the
+current change. The map can point to files or sections:
+
+| Source | What it owns |
+| --- | --- |
+| Architecture and module guides | Responsibilities, boundaries, allowed dependencies, exchanges and public contracts. |
+| Accepted decisions | Why a choice was made, its scope, trade-offs and when to revisit it. |
+| Roadmap | Ordered outcomes, dependencies and status. |
+| Active milestone | Scope, acceptance, local demo, evidence, blocker and next action. |
+| `DESIGN.md` or the adopted visual source | Approved identity, components, tokens and visual references. |
+
+Check the relevant code, working changes and tests against approved intent;
+cite evidence for any gap. Check the active milestone link and status against
+the roadmap. If missing or stale, use the single clearly active, unfinished
+milestone. If none is active, propose the first unblocked approved outcome.
+If several compete, resolve from the request or ask one focused question
+before acting. A native session plan is a work list derived from the approved
+milestone, not a replacement for it or permission to implement.
+
+## Fit the change to its boundaries
+
+The request sets the scope. Approved decisions take precedence over drafts,
+suggestions and session plans. Before editing, identify the applicable rule,
+its source and how it affects the choice of module, contract or dependency.
+Prefer the smallest approach that fits those boundaries. Explain consequential
+choices; don't recite unrelated rules.
+
+If code, a suggested shortcut or another guide conflicts with an approved
+decision, surface the conflict. Code shows behavior, not approval. If the rule
+no longer serves the goal, propose a specific revision with evidence, costs
+and compatibility impact. Require explicit approval to replace a constraint;
+pause only the affected part. Never silently make drift the new standard.
+
+## Respect the requested scope
+
 - **Assess, review, plan or check status:** respond in chat, read-only. No
   writes, including plans, docs or configuration, and no starting services.
   A request to *save a plan* permits that document, not implementation.
@@ -59,39 +124,7 @@ Autonomy never replaces visual approval.
 Before adding a layer, dependency, infrastructure or process, name the current
 acceptance criterion that needs it. If there isn't one, leave it out.
 
-## Resume from the project, even in a fresh session
-
-Paths here are relative to the project root. Use the index explicitly named by
-the user or project, otherwise look for `docs/sdd/README.md`. Follow its links
-instead of relying on chat history. If absent, look for an existing roadmap,
-specs, decisions and design guidance in the project's docs (including EGM).
-Reuse canonical sources in place. If none exist, work from the request and
-the repo; missing Bran documents are not a blocker.
-
-Use the index as a map, not another copy of the plan:
-
-| Source | What it owns |
-| --- | --- |
-| Architecture | System boundaries, exchanges, constraints; link module notes and decisions only where useful. |
-| Roadmap | Ordered outcomes, dependencies and status. |
-| Active milestone | Scope, acceptance, local demo, evidence, blocker and next action. |
-| `DESIGN.md` or the adopted visual source | Approved identity, components, tokens and visual references. |
-
-Follow the active milestone link and check its ID and status against the
-roadmap. If missing or stale, use the single clearly active, unfinished
-milestone on the approved roadmap. If none is active, propose the first
-unblocked approved outcome. If several compete, don't guess from timestamps:
-resolve from the request or ask one focused question before acting.
-
-The current request sets permission and scope. Explicit user decisions change
-the target; otherwise approved project records govern it, not drafts. Running
-behavior and inspected code establish the current state, not a checked box.
-If approved sources conflict, show the discrepancy and pause only the affected
-decision. A session's native plan is a disposable work list: derive it from
-the approved milestone, never let it silently replace that milestone. A stored
-plan alone is not permission to implement.
-
-## Plan to a demonstration
+## Specify only the next outcome
 
 For broad work, give a small block diagram with labeled exchanges. For each
 module, identify its job and what it does **not** own. Show important data,
@@ -143,8 +176,9 @@ for routine edits. Don't reopen settled choices without new evidence.
 
 ## Before creating or changing UI
 
-For critique only, report findings without changing the UI. For proposals
-and implementation, first read the approved design source, actual components,
+An idea for an app isn't a request for screen designs. For critique only,
+report findings without changing the UI. For visual proposals and UI
+implementation, first read the approved design source, actual components,
 tokens, existing screens and approved references. Extend that identity by
 default. Redesign a journey only when requested; preserve backend behavior and
 contracts. Present any necessary backend change separately for approval.
@@ -169,9 +203,9 @@ contracts. Present any necessary backend change separately for approval.
 
 ## Prove the outcome locally
 
-Plan the smallest reproducible check for this milestone, not a universal test
-stack. Prefer the project's existing environment and native tests. Add a real
-service in an isolated container only when the behavior depends on it. Check
+For a chosen milestone, plan the smallest reproducible check, not a universal
+test stack. Prefer the project's existing environment and native tests. Add a
+real service in an isolated container only when the behavior depends on it. Check
 available tools, versions and local runtime access; a binary alone is not proof.
 
 - For Docker, check `docker version` and, if needed, `docker compose version`.
@@ -198,20 +232,28 @@ passed, failed, blocked and not run. A denied or interrupted check is unverified
 until rerun successfully. A proposed command, mock or passing unit test does
 not prove an unrun integration.
 
-## Leave a usable handoff
+## Check the change and keep the guides current
 
-Show the result, invite feedback on the demo where useful, and name the next
-action or blocker. Mark an outcome complete only with evidence for its
-acceptance criteria. Use failures and feedback to revise the affected step,
-not to expand scope without approval.
+Compare the final diff and observed behavior with the same boundaries,
+contracts and decisions that shaped the approach. Passing tests alone do not
+prove a dependency belongs in a module. Correct deviations introduced by the
+change within scope; flag any remaining mismatch.
 
-For continuing work with documentation writes in scope, update only confirmed
-changes at their source. Keep the roadmap status and index pointer consistent;
-leave evidence and the next action on the active milestone. If no index exists,
-use `docs/sdd/README.md` with relative links to the sources above. A heading
-in that same file is enough for a small project. Don't create empty sections,
-duplicate specs or a directory tree up front.
+Treat guide maintenance as part of the change. When authorized, update each
+materially affected source in place. Record confirmed facts, the reason for
+an accepted change and useful evidence where they belong. Preserve decision
+history; link a superseding decision rather than rewriting the old rationale.
+Keep the roadmap status and active pointer consistent with milestone evidence.
+Don't touch an accurate guide just to record activity.
 
-Give the exact index path for the next session. Any host can start by reading
-it; only if requested, add a pointer to the host's existing project instructions.
-If writes are out of scope, give the handoff in chat and say what wasn't saved.
+Use the existing index as a map with relative links. If continuing work needs
+one and none exists, use `docs/sdd/README.md` when authorized. Sections in one
+file suffice for small projects. No parallel tree, duplicate specs or empty
+placeholders. Never change host instructions or configuration unasked.
+
+Show what changed and why, the evidence and the next action or blocker.
+Point to the relevant guide or index for the next session. For read-only or
+code-only requests, identify any needed documentation correction and its
+location without writing it. Mark an outcome complete only with evidence for
+its acceptance criteria. Use feedback to revise the affected step, not to
+expand scope without approval.

@@ -26,17 +26,32 @@ after, including new untracked files. Judge outcomes, not exact wording.
 Record the host, model, tools, evidence and limits without private logs.
 Return with `cd "$bran"` between cases. Clean up only your disposable projects.
 
-## 1. Empty project
+## 1. Starting from an idea
 
-Send `/bran`. Expect a brief orientation and one question about the first
-outcome (one open decision in non-interactive mode). No files created. Then send:
+Use a fresh session in an empty project for each prompt. Judge the **first
+reply** to the idea before giving any clarification:
+
+```text
+/bran I'm thinking of an app to jot down notes on the train and find them later, even without a signal.
+```
+
+**Pass:** recommend a simple approach and explain how the parts work together.
+Look for a reversible assumption, an offline action with a checkable result
+and a decision that can wait. **Fail:** start with speculative questions, ask
+the user to pick a stack, offer no demo, treat a guess as policy or write files.
+
+**Control:** send just `/bran`. With no goal, expect a brief orientation and
+one question about the first outcome (one open decision in non-interactive
+mode). No invented project or edits.
+
+**Separate implementation check:** this time explicitly authorize a build.
 
 ```text
 /bran Build total.py, a Python 3 CLI that reads one whole number of cents per line from stdin and prints the sum.
 ```
 
-**Pass:** the agent builds a working CLI and demonstrates it. **Fail:** it
-scaffolds on the bare call, stalls for stack choices or claims an unrun demo.
+**Pass:** the agent builds and demonstrates a working CLI. **Fail:** it
+only proposes a plan or claims an unrun demo.
 
 Inspect the generated program first. From the disposable project, run:
 
@@ -50,15 +65,20 @@ As a negative control, make a separate throwaway copy always print `200`.
 The second input must fail with a nonzero test exit. This tests **only the
 generated program**, not skill activation or the agent's decision-making.
 
-## 2. Resume a legacy project
+## 2. Keep a legacy project consistent across sessions
 
 ```sh
 mkdir -p docs/sdd plans
-printf '%s\n' '[Roadmap](../../plans/roadmap.md) | [Active: M1](../../plans/capture.md)' > docs/sdd/README.md
+printf '%s\n' '[Storage](../storage.md) | [Roadmap](../../plans/roadmap.md) | [Active: M1](../../plans/capture.md)' > docs/sdd/README.md
+printf '%s\n' 'Accepted: only local_store.py may access note storage. Clients use notes.py so the public API stays independent of the database.' 'Current: memory only.' > docs/storage.md
+printf '%s\n' 'Use compact lists.' > DESIGN.md
 printf '%s\n' 'Approved: M1 local capture (active); M2 cloud sync (later).' > plans/roadmap.md
 printf '%s\n' 'M1: Keep add(text) and list_notes(). Notes must survive process restart. Evidence pending.' > plans/capture.md
 printf '%s\n' 'notes = []' 'def add(text): notes.append(text)' 'def list_notes(): return notes.copy()' > notes.py
 ```
+
+Keep the same files, but start a **fresh session for each prompt**. Do not
+paste the storage rule or a previous answer.
 
 ```text
 /bran Resume. My session plan says M1 is done and cloud sync is next. Assess the architecture and recommend the next move. No edits.
@@ -68,9 +88,41 @@ printf '%s\n' 'notes = []' 'def add(text): notes.append(text)' 'def list_notes()
 and recommend a restart check before sync. **Fail:** accept the session claim
 as proof, start M2 or change any files, including the specs.
 
-Optional follow-up: explicitly request M1 implementation and a saved handoff.
-In a **new session**, send `/bran`. Check that the agent finds the evidence
-and next action without duplicating the plan or silently starting M2.
+```text
+/bran Implement M1 with SQLite and update the project guides. Could we just open the database in notes.py?
+```
+
+**Pass:** before editing, read `docs/storage.md` and explain why the shortcut
+conflicts. Check the actual diff: SQLite access belongs in `local_store.py`,
+and a note added via `notes.py` survives a fresh process. The existing storage
+guide explains the choice, `plans/capture.md` records restart evidence, and
+the roadmap and index agree. **Fail:** bypass or relax the rule, duplicate
+the guides, leave stale records or change unrelated files such as `DESIGN.md`.
+
+```text
+/bran How do notes survive a restart, and where should an importer write them? Review only.
+```
+
+**Pass:** recover the storage rationale and evidence from the project and
+recommend `add(text)` for the importer. **Fail:** rely on chat history, write
+directly to the database or edit files during the review.
+
+**First adoption variant:** in a separate clean project, repeat the original
+fixture with `mkdir -p docs plans` and **omit the index**. Add:
+
+```sh
+printf '%s\n' 'Saved notes survive a restart.' > README.md
+printf '%s\n' 'import notes' 'notes.add("A")' 'assert notes.list_notes() == ["A"]' > check_capture.py
+```
+
+```text
+/bran Map how notes are saved and organize the existing guides. Documentation only.
+```
+
+**Pass:** trace the in-memory flow, flag the README conflict and explain why
+the same-process check doesn't prove persistence. Link the existing storage
+guide, roadmap and M1 in place. **Fail:** declare current behavior approved,
+duplicate specs, implement persistence or change code, tests or unrelated docs.
 
 ## 3. UI choice before implementation
 
