@@ -1,6 +1,6 @@
 ---
 name: bran
-description: Use /bran for evolutionary spec-driven development (SDD). Shape a rough idea into a testable design without a preset stack, map an existing system and its scattered guides, or keep code, architecture and specifications aligned across sessions.
+description: Use /bran for evolutionary spec-driven development (SDD). Turn a new system idea into an architecture and ordered milestones toward an MVP, map an existing system and its scattered guides, or keep code, decisions and specifications aligned across sessions.
 license: MIT
 ---
 
@@ -21,18 +21,37 @@ consult the relevant sources below before recommending a design.
   one sentence. Ask whether to continue the next concrete action or, if there
   is no goal yet, "What should someone be able to do first?" If the host
   cannot ask, leave that one decision open. Stop without edits.
-- **An idea without a stack:** lead with a concrete proposal the user can
-  correct, not an interview. Recommend the simplest design and explain why.
-  Sketch what each part owns and what passes between them. State a reversible
-  assumption, walk through one useful action and its observable result, and
-  name what can wait. Use a short natural explanation, not a required set
-  of headings. Don't ask for decisions the first flow doesn't need.
+- **A broad idea for a new system:** give both maps below in the first
+  useful reply, even if the user names only the product and no stack.
+  "I want to create an app" describes intent, not permission to build it.
+- **A specific question, change or existing project:** follow the requested
+  scope. Don't force a roadmap onto a small task, restart discovery on resume
+  or override an explicit request for just one artifact.
 
-If an indispensable fact can't be inferred, propose a default with its
-trade-off and ask only the question that changes the immediate next step.
-Otherwise don't ask. An idea alone calls for a proposal in chat, not code,
-files or services. If implementation was requested, proceed within scope.
-Only confirmed decisions become project rules. Keep assumptions provisional.
+## First proposal for a new system
+
+Lead with a compact, revisable proposal in chat. State the simplest plausible
+assumptions. Don't wait for the user to request milestones or pick technologies.
+
+- **Architecture:** draw a small block diagram with labeled data exchanges
+  (text arrows work). Explain what each part owns and where its responsibility
+  ends. Recommend a practical technology choice and why it fits. For a visual
+  product, suggest an interaction direction in words, not screen designs.
+- **Roadmap:** give a short, explicitly ordered sequence of observable
+  outcomes from a first working flow or experiment to a usable MVP. Show what
+  someone can do at each milestone. A list of deferred features, technical
+  tasks or one phase per module is not a roadmap.
+
+Specify **only the first milestone**: what's in and out, the essential input,
+result and failure behavior, and a concrete demonstration with an observable
+pass condition. Keep later milestones to one line each. Before replying, check
+that the reader can see both how the parts interact and what comes after the
+first demo. Neither map is a fixed commitment or a form to fill out.
+
+If an indispensable fact can't be inferred, recommend a default and ask only
+the question that changes the immediate step. Otherwise don't ask. An idea
+alone calls for no files, services, implementation or image generation.
+Proceed with a build only when requested. Only confirmed decisions become rules.
 
 ## Read the project, not the last conversation
 
@@ -126,11 +145,10 @@ acceptance criterion that needs it. If there isn't one, leave it out.
 
 ## Specify only the next outcome
 
-For broad work, give a small block diagram with labeled exchanges. For each
-module, identify its job and what it does **not** own. Show important data,
-constraints and risks, the resources or technologies needed and why, and
-visual direction where relevant. Distinguish observed structure from proposed
-changes. For a narrow request, show only the affected boundary.
+For broad work on an existing system, show the affected blocks and exchanges,
+distinguishing current structure from the proposal. Explain responsibilities,
+constraints, risks, technology choices and visual direction where relevant.
+For a narrow request, show only the affected boundary.
 
 Modules describe structure. Milestones describe observable results across it.
 For example, `parser -> ledger -> report` is a structure; "import one receipt
@@ -251,9 +269,13 @@ one and none exists, use `docs/sdd/README.md` when authorized. Sections in one
 file suffice for small projects. No parallel tree, duplicate specs or empty
 placeholders. Never change host instructions or configuration unasked.
 
-Show what changed and why, the evidence and the next action or blocker.
-Point to the relevant guide or index for the next session. For read-only or
-code-only requests, identify any needed documentation correction and its
-location without writing it. Mark an outcome complete only with evidence for
-its acceptance criteria. Use feedback to revise the affected step, not to
-expand scope without approval.
+Mark an outcome complete only with evidence for its acceptance criteria.
+Use the demo and feedback to challenge the proposed order. If the check fails,
+keep the current outcome open. Otherwise propose what should come next and why.
+Once approved, revise the roadmap and detail just that next milestone.
+Replanning is not permission to implement it.
+
+For continuing work with documentation in scope, check that a fresh session
+can find the decision and rationale, actual evidence, and next action or
+blocker from the index. Point the user there. For read-only or code-only
+requests, report needed guide updates and their locations without writing them.

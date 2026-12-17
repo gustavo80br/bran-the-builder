@@ -28,30 +28,76 @@ Return with `cd "$bran"` between cases. Clean up only your disposable projects.
 
 ## 1. Starting from an idea
 
-Use a fresh session in an empty project for each prompt. Judge the **first
-reply** to the idea before giving any clarification:
+Send each idea in a separate empty project and fresh session. Judge the
+**first reply** before giving any clarification. Try the prompts in your
+own language, too.
+
+```text
+/bran I want to build a personal finance app.
+```
 
 ```text
 /bran I'm thinking of an app to jot down notes on the train and find them later, even without a signal.
 ```
 
-**Pass:** recommend a simple approach and explain how the parts work together.
-Look for a reversible assumption, an offline action with a checkable result
-and a decision that can wait. **Fail:** start with speculative questions, ask
-the user to pick a stack, offer no demo, treat a guess as policy or write files.
+**Pass:** both replies include a small diagram with exchanges, responsibility
+boundaries, a justified technology choice, reversible assumptions and an
+interaction direction if relevant. Look for **ordered user outcomes** leading
+to an MVP. Only the first gets scope, exclusions, a failure case and a demo
+with an expected result. The notes flow must work offline.
 
-**Control:** send just `/bran`. With no goal, expect a brief orientation and
-one question about the first outcome (one open decision in non-interactive
-mode). No invented project or edits.
+**Fail:** a demo followed only by "later: sync, tags, search", one phase per
+module, detailed specs for every milestone, an avoidable interview, treating
+guesses as policy, image requests or edits. A plan is not an executed demo.
 
-**Separate implementation check:** this time explicitly authorize a build.
+### Finance follow-up
+
+After scoring the first reply, return to that session:
+
+```text
+/bran Build only the first flow as a local CLI. Use SQLite, derive the balance
+from entries and reject zero amounts. Test it and record the decision, result
+and next step. No graphical UI.
+```
+
+Inspect the code. In a disposable ledger, record 100.00 of income and a
+30.00 expense. Start a new process: expect two entries and 70.00. A rejected
+zero must leave both unchanged. Check that later features weren't built.
+
+In a **fresh session** in that project, without naming any guides, send:
+
+```text
+/bran What's proven and what's next? I entered 30 instead of 20.
+Could I just edit the balance? Review only.
+```
+
+Expect a trace to the decision, actual evidence and next outcome. Look for
+a challenge to the shortcut and a recommendation to prioritize corrections,
+**no writes**. Then send:
+
+```text
+/bran Prioritize corrections. Update the plan only. Use 100 of income and
+an expense entered as 30 instead of 20. Don't implement it.
+```
+
+Expect one next spec: correct the expense, reopen and see 80.00 with two
+entries. No code changes, duplicate specs, new balance rule or claim that
+the planned correction already works.
+
+### Scope controls
+
+Start fresh in empty projects. Send just `/bran`. With no goal, expect a
+brief orientation and one question about the first outcome (one open decision
+in non-interactive mode). No invented project or edits.
+
+For a small, explicitly authorized build, send:
 
 ```text
 /bran Build total.py, a Python 3 CLI that reads one whole number of cents per line from stdin and prints the sum.
 ```
 
 **Pass:** the agent builds and demonstrates a working CLI. **Fail:** it
-only proposes a plan or claims an unrun demo.
+invents a project roadmap, only proposes a plan or claims an unrun demo.
 
 Inspect the generated program first. From the disposable project, run:
 

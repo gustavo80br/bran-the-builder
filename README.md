@@ -1,88 +1,126 @@
 # Bran the Builder
 
-**Start with an idea. Keep the architecture clear as the project grows.**
+**Map the architecture. Specify one milestone at a time.**
 
-Bran is an [Agent Skill](https://agentskills.io/specification) for
-**evolutionary spec-driven development (SDD)**. Describe what someone should
-be able to do. You don't need a stack or a complete requirements document to
-get a concrete proposal.
+Bran is an **evolutionary spec-driven development (SDD) workflow** packaged
+as one [Agent Skill](https://agentskills.io/specification). Start with
+`/bran` and a goal. Bran recommends a design you can revise instead of
+asking you to settle every technical choice up front.
 
-The first spec can be a few sentences: what should work, which boundaries
-matter and how to tell. Accepted decisions guide the code. Tests and feedback
-show where the design needs to evolve. Bran keeps that reasoning in the
-project so the next session can build on it.
+The **architecture** maps responsibilities and data flow. The **roadmap**
+orders outcomes people can try. Specify only the next milestone, build it
+when authorized, then use the evidence to decide what comes next.
 
-## From a rough idea to a project decision
+[Install for Copilot](#install-for-copilot) | [Read the skill](skills/bran/SKILL.md)
 
-**Start in an empty project.** No code, guides or technology choices yet.
-
-```text
-/bran I'm thinking of an app to jot down notes on the train and find them later, even without a signal.
-```
-
-Instead of asking you to pick a database, Bran might say:
-
-> I'd start with one person on one device. The notes module takes text and
-> lists recent notes. It passes reads and writes to a local store. I'd use
-> SQLite there: it works offline, and the rest of the app doesn't need to
-> know how notes are stored.
->
-> Try one thing first: go offline, save "Platform 6", close the app and
-> reopen it. The same text should be there. Leave accounts and sync for
-> later, unless you need to read the note on a second device.
-
-That's a proposal. Nothing has been written or made a project rule.
-
-**Accept the part you want to keep.**
+## One idea, two maps
 
 ```text
-/bran I like that split. Use SQLite, build the offline flow without a UI for now and record the decision.
+/bran I want to build a personal finance app.
 ```
 
-In a Python implementation, `notes.py` could expose `add(text)` and
-`list_notes()`, with only `local_store.py` touching SQLite. Bran checks the
-restart behavior and the boundary, then records the decision, why it matters
-and what the check showed in the project guides.
+For a broad idea like this, Bran's first reply should propose **both maps**
+and a way to test the first milestone. No extra prompt or stack selection
+needed. An idea alone doesn't authorize edits. This example illustrates the
+workflow across sessions, not a transcript or a fixed template.
 
-**Next session, no chat history.**
+### Architecture: what belongs where?
+
+Assume one person enters transactions manually on one device. Start with a
+single app and SQLite: it works offline and needs no database server. Revisit
+that choice if several devices need to share a ledger.
+
+```mermaid
+flowchart LR
+    Client[Input and summary] -->|Income or expense| Ledger[Ledger]
+    Ledger -->|Validated entry| Store[(SQLite)]
+    Store -->|Saved entries| Ledger
+    Ledger -->|Balance and history| Client
+```
+
+The client displays the balance but never calculates it. On a phone, keep
+quick entry and the updated balance together. The ledger validates amounts
+and works in integer cents to avoid rounding errors. SQLite stores entries,
+not a second balance that can drift out of sync.
+
+### Roadmap: what can someone actually do?
+
+| Proposed order | Observable outcome |
+| --- | --- |
+| 1. Proof of concept | Record income and an expense in a terminal. Reopen the app and see the same balance. |
+| 2. First mobile flow | Record a purchase on a phone and see the updated balance immediately. |
+| 3. Minimum viable product (MVP) | Review this month's spending by category and open the entries behind each total. |
+
+These aren't mandatory stages. A milestone can span several modules:
+even the first one uses all three.
+
+### Specify, build and check the next milestone
+
+The first spec can be this small:
+
+> Start with an empty ledger. Record income of 100.00 and an expense of 30.00.
+> Close and reopen the app. Expect **two entries and a balance of 70.00**.
+> Reject a zero amount without changing either. Leave bank imports and the
+> mobile interface out of this milestone.
 
 ```text
-/bran I'm adding an importer. Could it just insert rows straight into SQLite? Review only.
+/bran Build only the terminal flow. Test it and record the design and results.
 ```
 
-**Bran is an engineering partner, not an order taker.** The project index
-leads back to the storage decision and restart evidence. Direct inserts
-would bypass the public API, so Bran recommends `add(text)` instead. The
-review changes no files.
+Now Bran can implement the flow. It checks that only the ledger calculates
+the balance, records why in the architecture guide and saves the actual
+restart result with the milestone. If the balance looks right before closing
+but the entries disappear on restart, the milestone stays open.
+
+### Let real use change the plan
+
+Suppose the restart check passes, but trying the app exposes a problem.
+In a fresh session:
+
+```text
+/bran I entered 30 instead of 20. Can I just edit the balance? Review only.
+```
+
+**Bran is an engineering partner, not an order taker.** Reading the guide,
+Bran finds that the ledger derives the balance from entries. Editing the
+total would make it disagree with the history. Bran can recommend moving
+corrections ahead of mobile entry without editing files during the review.
+
+With your approval, Bran moves corrections up the roadmap. The next spec
+is now simple: correct the expense to 20.00, reopen the app and see
+**80.00** with the same two entries. The ledger rule still holds.
 
 ## Already have a working system?
 
 ```text
-/bran Map how notes are saved and organize the existing guides. Documentation only.
+/bran Map the balance calculation and organize the guides. Docs only.
 ```
 
-On first adoption, Bran traces the flow through the code, tests and scattered
-docs. Suppose the README promises durable notes, but `add` writes to a list
-in memory and the only test reads it back in the same process. Bran records
-that gap and links the existing sources. It doesn't refactor the app or turn
-today's behavior into an approved rule.
+On first adoption, Bran traces the relevant flow through code, tests and
+scattered docs. If an importer writes its own balance despite the ledger
+rule, Bran flags the conflict and links the evidence. It doesn't refactor
+the importer or turn the shortcut into policy. The goal determines whether
+to preserve the boundary or propose a change for approval.
 
-From there the cycle is the same: specify just the next result, check it
-against the agreed boundaries and update the relevant guide with evidence.
-The goal determines whether to preserve the architecture or propose a change.
+## Install for Copilot
 
-## Install in a project
+With a recent [GitHub CLI](https://cli.github.com/manual/gh_skill_install),
+choose one scope. **Personal** makes Bran available across your projects:
 
-From the Git repository where you want to use Bran, with a recent
-[GitHub CLI](https://cli.github.com/manual/gh_skill_install):
+```sh
+gh skill install gustavo80br/bran-the-builder bran --agent github-copilot --scope user
+```
+
+**Project only:** run this in the Git repository where you want to use Bran:
 
 ```sh
 gh skill install gustavo80br/bran-the-builder bran --agent github-copilot --scope project
 ```
 
 Start [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills)
-in that project, or run `/skills reload` in an open session. Check with
-`/skills get bran`, then try `/bran`.
+in your project, or run `/skills reload` in an open session. Use
+`/skills get bran` to check which copy is loaded, especially if you already
+have a project copy.
 
 **Manual install:** copy the [bran folder](skills/bran) to
 `.github/skills/bran/` in your project. Other Agent Skills hosts can load the
@@ -91,77 +129,45 @@ host doesn't support slash commands, ask it to use the `bran` skill by name.
 
 ## Where the project keeps its memory
 
-Use `/bran` on its own to find the current work. In an empty project it asks
-what someone should be able to do first. If you already have a project, Bran
-reads the relevant guides before proposing changes and checks the result
-against them. It updates affected records in place when authorized.
+Use `/bran` alone to find the current work. In an empty project without
+a goal, Bran asks what someone should be able to do first. A narrow request
+stays narrow: it doesn't trigger a new project roadmap.
 
-Bran reuses the project's index and existing guides, including EGM specs.
-The default index is `docs/sdd/README.md`. It's a map, not another copy of
-the docs.
+Bran follows the existing project index and guides, including EGM specs.
+If a new index is needed, the default is `docs/sdd/README.md`. It points to
+architecture and accepted decisions, the roadmap, the active milestone with
+its checks and next action, and `DESIGN.md` where relevant. A small project
+can use sections of one file. With permission, Bran updates affected sources
+in place rather than building a parallel documentation tree.
 
-| To find out... | Follow the index to... |
-| --- | --- |
-| Who owns a behavior and which dependencies are allowed? | Architecture and module guides |
-| Why was an approach chosen, and when should it change? | Accepted decisions |
-| What's active, what's proven and what's next? | Roadmap and current milestone |
-| Which visual rules apply? | `DESIGN.md` or the existing design guide |
-
-These can be sections of one file. A project without guides can start from
-its existing code and tests. Bran doesn't create a parallel documentation
-tree or rewrite a guide when its facts haven't changed.
-
-**Installing a skill doesn't make it an always-on hook.** Invoke `/bran`
-when you want this workflow. To point other sessions to the same guides,
-you can add this to existing repository instructions, such as
-`.github/copilot-instructions.md` for Copilot. Adapt the path to your project:
+**Installation isn't an always-on hook.** To help sessions find the guides
+even without `/bran`, you can add this pointer to existing instructions such
+as `.github/copilot-instructions.md`. Adapt the path to your project:
 
 > Before changing code, read `docs/sdd/README.md` and the guides it links for
 > this area. Follow approved boundaries, flag conflicts and check the result
 > against them. When authorized, update affected guides in place.
 
-This gives sessions that read those instructions a starting point even
-without `/bran`. It doesn't force skill activation or enforce compliance.
-Bran doesn't edit your instructions automatically.
+Bran doesn't change your instructions automatically. A pointer doesn't force
+activation or enforce compliance.
 
-## When the architecture should change
+## What powers the workflow?
 
-An existing rule can be wrong. Bran flags conflicts instead of quietly
-rewriting the guide to match the code. It recommends the smallest change
-that addresses the problem, explains the trade-off and waits for approval
-before replacing an accepted decision.
+`/bran` is one Markdown skill, not a chain of internal skills. It uses
+what the task needs and the host permits. In autopilot it can make
+reversible choices within scope, not override accepted decisions.
 
-For example, slow SKU lookup at a single-operator offline kiosk might call
-for testing a SQLite index, not migrating to PostgreSQL. An index costs
-space and write time. A new service adds operational work and won't fix a
-missing index by itself. Measured contention between writers would be a
-reason to reconsider.
-
-For substantive proposals, Bran seeks **three independent reviews on distinct
-models**, preferably from different families, when the host, permissions and
-budget allow. Reviewers challenge the premise, cheaper alternatives and the
-evidence for the working flow. Evidence beats a vote. Extra review needs a
-specific unresolved risk. With fewer models Bran reports actual coverage;
-with one context it labels a self-review. No extra command or model setup.
-
-In autopilot, Bran can act on safe, reversible assumptions within the scope
-you authorized. It states when to revisit them. A suggestion isn't a standing
-rule, a review isn't permission to build, and visual approval still matters.
-
-## What depends on your tools
-
-- **Design:** your chosen specialist comes first, then the project's choice.
-  Otherwise Bran suggests Impeccable. The default is three image cards of the
-  same scenario, informed by the existing identity. If the specialist or image
-  tools are unavailable, Bran asks before using an alternative. It still waits
-  for your choice and needs a renderer to verify the result.
-- **Validation:** native checks first. When a real service matters, Bran can
-  plan for Docker/Compose or native [WSL containers](https://learn.microsoft.com/en-us/windows/wsl/wsl-container)
-  (`wslc`), not assume the two are interchangeable. Missing checks stay visible.
-
-Bran is Markdown, not a runtime or a permission system. It bundles no image
-generator, container engine or background memory. Results depend on the host,
-model, available tools and granted access.
+- **Review:** for substantive proposals, Bran seeks three independent reviews
+  on distinct models if the host, permissions and budget allow. It weighs
+  evidence, not votes, and labels a single-context assessment as self-review.
+- **UI:** an external design specialist is optional. Your choice takes priority
+  over the project's preference. If neither is set, Bran suggests Impeccable.
+  The default is three comparable image previews before implementation. If
+  tools are missing, Bran asks before switching to an alternative and still
+  waits for your selection.
+- **Validation:** native checks first. If a service matters, Bran can plan for
+  Docker/Compose or native [WSL containers](https://learn.microsoft.com/en-us/windows/wsl/wsl-container)
+  (`wslc`). Neither runtime is bundled. Checks that couldn't run stay unverified.
 
 ## Test Bran
 
