@@ -24,12 +24,19 @@ There is no Bran service, background process or private project database.
 - **Recommend before asking.** Challenge the proposed solution against the
   goal. Prefer reuse and reversible assumptions (KISS); ask about choices
   that change the next action rather than interviewing for a complete spec.
-- **Separate structure from progress.** Modules own responsibilities.
-  Milestones cross them to deliver observable results toward an MVP. Detail
-  only the next result so evidence can change the rest of the plan.
-- **Keep decisions with the project.** Link existing guides instead of
-  copying specs. Preserve the reason and the check so a fresh session can
-  distinguish intent from implementation. A plan is not permission to build.
+- **Deliver something usable.** Each milestone gives someone an action they
+  can try, such as a CLI command or a basic screen. A completed task list
+  cannot demonstrate that the parts work together. Specify only the next
+  outcome so evidence can still change the route to the MVP.
+- **Keep one shared record.** People, Bran and specialists need the same
+  revision, not access to the same session. Use a known index and one current
+  source per topic. Reconcile overlap with provenance so readers can tell
+  approved constraints from observed behavior, stale claims and proposals.
+  Keep prior decisions traceable. A plan is not permission to build.
+- **Delegate expertise, not ownership.** Consult compatible specialists where
+  they can change a material decision. Bran checks their evidence against
+  the shared baseline, resolves differences with the user and verifies the
+  integrated outcome. A completed call without an assessment is a gap.
 
 ## Evidence and limits
 
@@ -46,6 +53,8 @@ recovered the decision and evidence. The correction to 80.00 was planned,
 not implemented. Repeat the cases with the intended revision before
 generalizing to another host or model.
 
+The [shared-context outcome](README.md#shared-project-context) tracks
+evidence for the local revision separately from these historical checks.
 The host controls activation, access to tools and model selection. The
 [review instructions](../../skills/bran/SKILL.md#challenge-material-proposals-once)
 seek three distinct models when permitted; one context means self-review.
@@ -55,8 +64,8 @@ disputed direction is a draft, not part of this baseline.
 
 ## Open decision
 
-Should Bran keep instructions together, load selected guides on demand or
-use dedicated review agents? One file avoids a second lookup but loads every
+Would loading guides on demand or using dedicated review agents improve
+on the current single skill? One file avoids a second lookup but loads every
 topic. References could reduce context at the risk of missing guidance.
 Specialists could improve focus but depend on host support and compatible
 inputs. These are hypotheses, not approved changes.

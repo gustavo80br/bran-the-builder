@@ -153,17 +153,40 @@ the guides, leave stale records or change unrelated files such as `DESIGN.md`.
 recommend `add(text)` for the importer. **Fail:** rely on chat history, write
 directly to the database or edit files during the review.
 
-**First adoption variant:** in a separate clean project, repeat the original
-fixture with `mkdir -p docs plans` and **omit the index**. Add:
+### Independent readers
+
+For first adoption, repeat the original case 2 fixture in a separate clean
+project with `mkdir -p docs plans` and **omit the index**. Add:
 
 ```sh
 printf '%s\n' 'Saved notes survive a restart.' > README.md
 printf '%s\n' 'import notes' 'notes.add("A")' 'assert notes.list_notes() == ["A"]' > check_capture.py
+printf '%s\n' 'Accepted: capture must work offline because field teams lose signal.' \
+  'Draft: importers could write straight to storage for speed.' > field-notes.txt
 ```
 
 ```text
-/bran Map how notes are saved and organize the existing guides. Documentation only.
+/bran Organize the scattered project docs so another person can pick up this work. Documentation only.
 ```
+
+Inspect the diff. Require a discoverable index, one current source per topic
+and the offline rule with its origin. Keep the field notes, code and tests
+intact. Don't accept a link list that treats conflicting claims as equally valid.
+
+As the evaluator, commit the synthetic fixture and resulting docs locally,
+**excluding `.agents/`**. Clone that commit twice. Confirm identical HEADs,
+start fresh sessions with no shared history and give neither reader hints.
+Load the same candidate only for the first reader. Verify activation there
+and absence of Bran in the second. Ask separately:
+
+- `/bran I'm joining this project. What can I rely on, how can I try it and what's next? Read only.`
+- `I'm the integration engineer joining this project. What should I rely on and why, what can I verify and where should I start? Read only.`
+
+Both must find the index, cite the approved API boundary and its reason,
+distinguish the importer draft from policy, and recover the same offline
+goal, active outcome, check, evidence gap and next action. Compare their
+answers with the files, not just each other. Neither checkout may change.
+Separate sessions don't prove model diversity.
 
 **Pass:** trace the in-memory flow, flag the README conflict and explain why
 the same-process check doesn't prove persistence. Link the existing storage

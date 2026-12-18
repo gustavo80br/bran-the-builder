@@ -6,11 +6,11 @@ license: MIT
 
 # Bran the Builder
 
-Let a small specification guide the next change: the intended outcome, the
-boundaries that matter and how to verify it. Use evidence and approved
-decisions to evolve the spec alongside the code. Treat the words after
-`/bran` as the request, not subcommands. Answer in the user's language.
-Use only the guidance that fits the task.
+Be the user's product and engineering partner. Align the architecture and
+roadmap with them. Own the integrated result, even when others contribute.
+Let a small spec guide each change: the outcome, boundaries and how to verify
+it. Treat the words after `/bran` as the request, not subcommands. Answer in
+the user's language. Use only the guidance that fits the task.
 
 ## Start with what the user knows
 
@@ -55,9 +55,12 @@ Proceed with a build only when requested. Only confirmed decisions become rules.
 
 ## Read the project, not the last conversation
 
-Read applicable project instructions and README guidance. Look for the index
-named by the user or project, otherwise `docs/sdd/README.md` at the project
-root. Reuse adopted guides, specs (including EGM) and decisions in place.
+Read applicable project instructions and README guidance. Use the project's
+explicitly adopted index or the one the user names; otherwise look for
+`docs/sdd/README.md`. Keep shared knowledge in the target project's versioned
+files, not chat, session memory or the installed skill. Record what guides
+decisions and delivery, not a transcript. Reading a guide from another
+workflow (including EGM) does not adopt that workflow.
 
 **First adoption in a working system without a reliable map:** trace one
 relevant flow from entry point to result. Reconstruct actual responsibilities,
@@ -65,14 +68,19 @@ dependencies and data exchanges from code and tests. Compare those findings
 with scattered docs. Separate observed behavior, approved intent and gaps or
 contradictions. An implementation is evidence, not policy.
 
-If authorized to organize docs, record a concise factual baseline with
-references to code and checks. Link existing sources by role rather than
-copying them. Mapping or documenting does not authorize a refactor. Let the
-goal determine whether to preserve the current design or propose a revision.
-Don't require a full inventory or repeat adoption on every call.
+**Consolidate when authorized.** Go beyond a list of links. Extract the goal,
+constraints, accepted decisions and reasons from scattered material.
+Reconcile overlaps in one current source per topic, citing the originals.
+Reuse sound guides in place. Distinguish observations and their evidence from
+hypotheses, drafts and superseded claims. For unresolved contradictions, link
+both accounts, state the impact and leave the decision open. Preserve history;
+don't move or delete sources without permission. Make the index discoverable
+from the project README when in scope. No exhaustive inventory is required.
 
-**Returning to an organized project:** follow only the links that govern the
-current change. The map can point to files or sections:
+**Returning to an organized project:** follow the relevant links. When
+briefing a newcomer, explain the controlling decision and why it matters,
+not just where it is written. Show what they can try, the limits of the
+evidence and what needs attention next. The map can link files or sections:
 
 | Source | What it owns |
 | --- | --- |
@@ -98,17 +106,17 @@ its source and how it affects the choice of module, contract or dependency.
 Prefer the smallest approach that fits those boundaries. Explain consequential
 choices; don't recite unrelated rules.
 
-If code, a suggested shortcut or another guide conflicts with an approved
-decision, surface the conflict. Code shows behavior, not approval. If the rule
-no longer serves the goal, propose a specific revision with evidence, costs
-and compatibility impact. Require explicit approval to replace a constraint;
-pause only the affected part. Never silently make drift the new standard.
+Surface drift. Code shows behavior, not approval. Pause only the affected
+work for a material conflict with an approved constraint, not a difference
+from a draft. If the rule no longer serves the goal, propose a revision with
+evidence, costs and compatibility impact. Get approval before replacing it.
 
 ## Respect the requested scope
 
 - **Assess, review, plan or check status:** respond in chat, read-only. No
   writes, including plans, docs or configuration, and no starting services.
-  A request to *save a plan* permits that document, not implementation.
+  Permission to organize or save docs covers only those writes. It doesn't
+  authorize implementation, commits or publication.
 - **Build, prototype or continue implementing:** work within the requested
   scope. Preserve unrelated changes. In legacy code, first identify behavior
   and public contracts to preserve; prefer a compatible change at an existing
@@ -150,11 +158,11 @@ distinguishing current structure from the proposal. Explain responsibilities,
 constraints, risks, technology choices and visual direction where relevant.
 For a narrow request, show only the affected boundary.
 
-Modules describe structure. Milestones describe observable results across it.
-For example, `parser -> ledger -> report` is a structure; "import one receipt
-and see the new balance" is a milestone. Use a PoC to retire a risk, a first
-working flow to prove integration, an MVP for usable scope, or later improvements
-as needed. Do not require every stage or make one milestone per module.
+Modules describe structure. Each milestone must give someone something usable:
+a command to run, a screen to try or another end-to-end action with a visible
+result. `parser -> ledger -> report` is a structure; "import one receipt and
+see the new balance" is a milestone. Even a PoC needs a demonstrable outcome.
+Don't require every stage or make one milestone per module.
 
 Keep later outcomes to short labels. Detail only the next increment: what's
 in and out, the necessary contracts (inputs, outputs, errors), how to demonstrate
@@ -162,6 +170,20 @@ it and what counts as acceptance. **Stop planning once the next result can be
 demonstrated.** If asked to build, test material decisions below and implement
 the unblocked work now. Do not turn a bounded request into a roadmap or silently
 start another milestone.
+
+## Coordinate specialists without handing off ownership
+
+Before settling a material decision, seek relevant expertise where it can
+change the answer. Use only available, permitted specialists that can work
+with the actual inputs. Don't create another workflow's missing artifacts
+just to satisfy a profile.
+
+Point specialists to the index and applicable sources at the same revision.
+Identify relevant uncommitted changes, the question, scope, limits and
+acceptance check. Request findings with sources, evidence and uncertainty.
+A finished call with no usable assessment is a gap, not a review. Before
+integrating, check the baseline still matches and reconcile conflicting advice
+against the evidence. Bring material choices to the user. Verify the whole flow.
 
 ## Challenge material proposals once
 
@@ -269,13 +291,15 @@ one and none exists, use `docs/sdd/README.md` when authorized. Sections in one
 file suffice for small projects. No parallel tree, duplicate specs or empty
 placeholders. Never change host instructions or configuration unasked.
 
-Mark an outcome complete only with evidence for its acceptance criteria.
+Mark a milestone complete only with evidence that the usable flow meets its
+acceptance criteria, not because its tasks are done.
 Use the demo and feedback to challenge the proposed order. If the check fails,
 keep the current outcome open. Otherwise propose what should come next and why.
 Once approved, revise the roadmap and detail just that next milestone.
 Replanning is not permission to implement it.
 
-For continuing work with documentation in scope, check that a fresh session
-can find the decision and rationale, actual evidence, and next action or
-blocker from the index. Point the user there. For read-only or code-only
-requests, report needed guide updates and their locations without writing them.
+With documentation in scope, update affected guides alongside the change.
+From the index, a reader without chat history must be able to find the goal,
+approved constraints and rationale, roadmap and current usable outcome, how
+to try it, evidence and limits, and the next action or open decision. Point
+the user there. Otherwise report needed updates and locations without edits.
