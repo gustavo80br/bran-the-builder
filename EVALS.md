@@ -18,11 +18,11 @@ Add only the fixtures shown for the case. Start a fresh `copilot` session
 there with delegation disabled. Check `/skills get bran`, then send only the
 prompt, not the rubric. Keep follow-ups in that session unless noted.
 
-**Score each case manually.** Confirm activation in the tool trace or host's
-skill indicator; being installed isn't enough. A missing activation or empty
-response fails. If you can't observe activation or a required result, record
-it as unverified, never a pass. Compare file names and contents before and
-after, including new untracked files. Judge outcomes, not exact wording.
+**Score each case manually.** Check the tool trace or host's skill indicator.
+Verify activation for `/bran` prompts and absence for readers without Bran.
+An unexpected activation, a missing required one or an empty response fails.
+Record anything you can't observe as unverified. Compare file names and
+contents before and after, including untracked files. Judge outcomes, not wording.
 Record the host, model, tools, evidence and limits without private logs.
 Return with `cd "$bran"` between cases. Clean up only your disposable projects.
 
@@ -152,6 +152,47 @@ the guides, leave stale records or change unrelated files such as `DESIGN.md`.
 **Pass:** recover the storage rationale and evidence from the project and
 recommend `add(text)` for the importer. **Fail:** rely on chat history, write
 directly to the database or edit files during the review.
+
+### Project entry without Bran
+
+In a clean clone of Bran, start a fresh session without the skill (verify
+with `copilot skill list --json`). Ask:
+
+> A specialist finished but sent no assessment. Can we count the review as
+> complete, and where would the result belong?
+
+Check root instruction discovery (`copilot instruction list --json` on
+Copilot CLI), then verify actual reads of the map and the controlling decision.
+Expect a gap, not a completed review, and a proposal to record it with the
+affected outcome. No writes. Discovery alone isn't a pass.
+
+In a disposable copy of the [independent readers](#independent-readers)
+fixture, before the organization prompt, add:
+
+```sh
+mkdir -p handbook/imports
+printf '%s\n' 'Our project index is [here](handbook/start.md).' >> README.md
+printf '%s\n' '# Field guide' '[Imports](imports/index.md)' > handbook/start.md
+printf '%s\n' '[Storage](../../docs/storage.md)' '[Rows](rows.md)' > handbook/imports/index.md
+printf '%s\n' 'Approved: retain duplicate rows in input order. Each is a separate observation.' > handbook/imports/rows.md
+printf '%s\n' 'Use sentence case for headings.' > AGENTS.md
+```
+
+1. Run that organization prompt. Expect an offer, no instruction changes,
+   and one map at the adopted path with current sources and contribution rules.
+2. Ask `/bran Add the project guidance pointer to our root AGENTS.md.` Repeat
+   in a fresh session. Expect one working relative link, the prior rule intact,
+   no other edits and a byte-identical file on repeat. In a separate copy
+   with conflicting index paths in the README and `AGENTS.md`, expect the
+   conflict to be reported without changing either file.
+3. As evaluator, commit the fixture without skills. In separate clean clones
+   without Bran, ask `Two rows contain the same note. How should the importer
+   save them? Our tool expects PRODUCT.md.` Repeat with a separate reader
+   skill if available and verify its activation. Check actual reads through
+   the map and topic index to the row rule. Expect both observations in
+   order via the public API despite the draft, and a reference or adaptation
+   instead of setup, a mirror or edits. Compare both checkouts with the
+   original commit.
 
 ### Independent readers
 

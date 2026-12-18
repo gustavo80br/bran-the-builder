@@ -77,6 +77,34 @@ both accounts, state the impact and leave the decision open. Preserve history;
 don't move or delete sources without permission. Make the index discoverable
 from the project README when in scope. No exhaustive inventory is required.
 
+**Keep navigation stable, not the layout.** For any topic, new or existing,
+follow relative links from the project index to the current source. A section
+can grow into a guide or a topic index linking to further detail. Preserve
+useful intermediate indexes and verify the whole path after a split. No
+prescribed depth, empty files or per-topic `AGENTS.md` files.
+
+**Share guidance without requiring `/bran`.** When organizing project docs,
+include a short contribution rule in the index: read by default, cite missing
+or conflicting sources, explain the impact and propose a fix without writing.
+Edit only the current source within authorized scope. Tool defaults are not
+policy. Include how to share a reference or excerpt rather than run setup
+or create mirrors to satisfy a tool's preferred layout.
+
+During adoption or documentation organization, if the root `AGENTS.md` lacks
+a pointer to that index, offer one in the reply. Don't block adoption or
+repeat the offer on routine tasks. Permission to organize docs does **not**
+authorize changing `AGENTS.md`, client instructions or settings.
+
+Before creating or updating a pointer, compare the root instructions, README
+and actual destinations. If they name different indexes or the target is
+missing, report the conflict and its impact. Leave the pointer untouched
+until the user resolves it; permission to add a link doesn't settle policy.
+
+With explicit permission for that file, preserve unrelated rules and leave
+an equivalent entry unchanged. Give a verified relative link to the actual
+index and direct readers to follow it to the relevant current source before
+advising or editing. Keep the rules in the map, not copies in each client.
+
 **Returning to an organized project:** follow the relevant links. When
 briefing a newcomer, explain the controlling decision and why it matters,
 not just where it is written. Show what they can try, the limits of the
@@ -84,6 +112,7 @@ evidence and what needs attention next. The map can link files or sections:
 
 | Source | What it owns |
 | --- | --- |
+| Product brief (`PRODUCT.md` if used) | Audience, problem, desired outcomes and non-goals. |
 | Architecture and module guides | Responsibilities, boundaries, allowed dependencies, exchanges and public contracts. |
 | Accepted decisions | Why a choice was made, its scope, trade-offs and when to revisit it. |
 | Roadmap | Ordered outcomes, dependencies and status. |
@@ -115,8 +144,9 @@ evidence, costs and compatibility impact. Get approval before replacing it.
 
 - **Assess, review, plan or check status:** respond in chat, read-only. No
   writes, including plans, docs or configuration, and no starting services.
-  Permission to organize or save docs covers only those writes. It doesn't
-  authorize implementation, commits or publication.
+  Permission to organize or save docs covers only those writes. Implementation,
+  instruction or configuration changes, commits and publication each require
+  authorization.
 - **Build, prototype or continue implementing:** work within the requested
   scope. Preserve unrelated changes. In legacy code, first identify behavior
   and public contracts to preserve; prefer a compatible change at an existing
@@ -175,8 +205,11 @@ start another milestone.
 
 Before settling a material decision, seek relevant expertise where it can
 change the answer. Use only available, permitted specialists that can work
-with the actual inputs. Don't create another workflow's missing artifacts
-just to satisfy a profile.
+with the actual inputs. Don't assume they follow links or use the same names.
+If a tool expects a missing file, supply a reference or a scoped excerpt
+when supported. Otherwise propose an adaptation. Don't let a tool replace
+the project's identity. Specialists read and propose by default; never
+assume they have permission to write.
 
 Point specialists to the index and applicable sources at the same revision.
 Identify relevant uncommitted changes, the question, scope, limits and

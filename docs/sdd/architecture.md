@@ -33,6 +33,12 @@ There is no Bran service, background process or private project database.
   source per topic. Reconcile overlap with provenance so readers can tell
   approved constraints from observed behavior, stale claims and proposals.
   Keep prior decisions traceable. A plan is not permission to build.
+- **Make the map independent of the skill.** A short [root `AGENTS.md`](../../AGENTS.md)
+  points to the [project map](README.md) so a fresh session can find the
+  same sources as a person. The map owns [navigation and contribution rules](README.md#how-to-contribute).
+  Links let topics grow independently without duplicating policy per client
+  or prescribing a directory tree. Other projects opt in explicitly and keep
+  their own index. This is guidance, not access control.
 - **Delegate expertise, not ownership.** Consult compatible specialists where
   they can change a material decision. Bran checks their evidence against
   the shared baseline, resolves differences with the user and verifies the
@@ -53,8 +59,8 @@ recovered the decision and evidence. The correction to 80.00 was planned,
 not implemented. Repeat the cases with the intended revision before
 generalizing to another host or model.
 
-The [shared-context outcome](README.md#shared-project-context) tracks
-evidence for the local revision separately from these historical checks.
+The map separates the [independent-reader check](README.md#shared-project-context)
+from the [project entry pilot](README.md#entry-without-bran).
 The host controls activation, access to tools and model selection. The
 [review instructions](../../skills/bran/SKILL.md#challenge-material-proposals-once)
 seek three distinct models when permitted; one context means self-review.

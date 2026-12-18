@@ -133,25 +133,43 @@ Use `/bran` alone to find the current work. In an empty project without
 a goal, Bran asks what someone should be able to do first. A narrow request
 stays narrow: it doesn't trigger a new project roadmap.
 
-Bran follows the existing project index and guides, including EGM specs.
-If a new index is needed, the default is `docs/sdd/README.md`. It points to
-architecture and accepted decisions, the roadmap, the active milestone with
-its checks and next action, and `DESIGN.md` where relevant. A small project
-can use sections of one file. With permission, Bran updates affected sources
-in place rather than building a parallel documentation tree.
+Start at the project's existing index, or `docs/sdd/README.md` by default.
+It points to one current source per topic: product goals, design, architecture,
+decisions, roadmap and evidence for the active milestone. Keep the guides you
+already use, including EGM specs. `PRODUCT.md` and `DESIGN.md` are possible
+names, not required files.
 
-Working on Bran itself? Start with the [engineering map](docs/sdd/README.md).
+**The convention is how to find things, not how many folders to create.**
+A topic can be a section, a guide or a small index with relative links to
+more detail. As topics grow or new ones appear, keep the path from the
+project index working. No duplicate guides or instructions at every level.
 
-**Installation isn't an always-on hook.** To help sessions find the guides
-even without `/bran`, you can add this pointer to existing instructions such
-as `.github/copilot-instructions.md`. Adapt the path to your project:
+### Share the guides without running `/bran`
 
-> Before changing code, read `docs/sdd/README.md` and the guides it links for
-> this area. Follow approved boundaries, flag conflicts and check the result
-> against them. When authorized, update affected guides in place.
+When organizing documentation, Bran can offer to link your index from the
+project's root `AGENTS.md`. To opt in, ask:
 
-Bran doesn't change your instructions automatically. A pointer doesn't force
-activation or enforce compliance.
+```text
+/bran Add a short pointer to our current project index in AGENTS.md.
+Keep the existing instructions.
+```
+
+Anyone can follow the link without installing Bran. See this project's
+[root instructions](AGENTS.md) and [engineering map](docs/sdd/README.md).
+Specialists read and propose by default. If a tool expects a different
+filename, point it to the current source instead of creating a competing
+copy. Organizing docs doesn't authorize changing instructions or settings,
+committing or publishing.
+
+[Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
+and [Codex](https://developers.openai.com/codex/guides/agents-md) support
+`AGENTS.md`. If `CLAUDE.md` takes precedence in
+[Claude Code](https://code.claude.com/docs/en/memory#agents-md), it can
+import a neighboring `AGENTS.md` with `@AGENTS.md`.
+[Gemini CLI](https://geminicli.com/docs/cli/gemini-md/) can use `@./AGENTS.md`
+in `GEMINI.md` or include `AGENTS.md` in `context.fileName`. Check discovery
+in a fresh session. This is guidance, not enforcement: clients and skills
+may not load the file or follow its links.
 
 ## What powers the workflow?
 
