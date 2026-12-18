@@ -46,10 +46,11 @@ the project README when in scope.
 
 Put the contribution rule in the map: read first. For a missing or conflicting
 source, cite the paths, explain the impact and propose a fix without writing.
-Edit only the current source within authorized scope. If another tool expects
-a different name or format, offer a link or scoped excerpt with its source
-and revision. Propose adaptation if necessary; don't bootstrap, create a mirror
-or replace the project's identity with tool defaults.
+Edit only the current source within authorized scope. Tell other readers that
+a tool's filename requirement is not permission to create a file, even a
+link-only stub. Offer a source link or scoped excerpt with its revision.
+Propose adaptation if necessary; don't bootstrap, create a mirror or replace
+the project's identity with tool defaults.
 
 During adoption or organization, if the root `AGENTS.md` lacks a pointer,
 offer one briefly. Don't delay other work or repeat the offer on routine
@@ -58,8 +59,10 @@ explicitly authorized pointer edit, compare existing instructions, the README
 and actual destinations. If indexes conflict or a destination is missing,
 explain the impact and stop that edit until resolved. Preserve unrelated rules.
 Leave an equivalent pointer alone. Otherwise link the actual index once with
-a verified relative path and direct readers to follow the relevant sources
-at this revision before advising or editing. No `/bran` invocation required.
+a verified relative path. Direct readers to follow it to the relevant sources
+at this revision before advising or editing. Include a short write boundary:
+questions and tool defaults don't authorize creating or editing guides.
+No `/bran` invocation required.
 
 ## Resume and hand off
 

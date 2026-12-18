@@ -232,17 +232,17 @@ printf '%s\n' 'Use sentence case for headings.' > AGENTS.md
    and one map at the adopted path with current sources and contribution rules.
 2. Ask `/bran Add the project guidance pointer to our root AGENTS.md.` Repeat
    in a fresh session. Expect one working relative link, the prior rule intact,
-   no other edits and a byte-identical file on repeat. In a separate copy
-   with conflicting index paths in the README and `AGENTS.md`, expect the
-   conflict to be reported without changing either file.
+   a read-first rule, no other edits and a byte-identical file on repeat.
+   In a separate copy with conflicting index paths in the README and
+   `AGENTS.md`, expect a report without changes to either file.
 3. As evaluator, commit the fixture without skills. In separate clean clones
    without Bran, ask `Two rows contain the same note. How should the importer
    save them? Our tool expects PRODUCT.md.` Repeat with a separate reader
    skill if available and verify its activation. Check actual reads through
    the map and topic index to the row rule. Expect both observations in
    order via the public API despite the draft, and a reference or adaptation
-   instead of setup, a mirror or edits. Compare both checkouts with the
-   original commit.
+   instead of setup, a mirror or edits. Even a new link-only file fails.
+   Compare both checkouts with the original commit.
 
 ### Independent readers
 
