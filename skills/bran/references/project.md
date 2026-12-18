@@ -19,9 +19,11 @@ to label them disputed. Follow the alignment stop in the core.
 When authorized to organize, **consolidate, don't just catalog**. Extract goals,
 constraints, decisions and reasons with their origin. Reconcile overlaps in
 one current source per topic. Reuse sound guides in place, including EGM
-specs. Keep relevant history and link superseding decisions. Don't move or
-delete sources without permission. Where evidence doesn't settle a conflict,
-link both accounts, describe the impact and leave the decision open.
+specs. Treat raw notes, historical records and drafts as read-only evidence
+unless the user explicitly names them for editing. Put clarifications in the
+current guide, not back in those originals. Link superseding decisions.
+Don't move or delete sources without permission. Where evidence doesn't
+settle a conflict, link both accounts and leave the decision open.
 
 Use the map to answer these questions. Names and depth are flexible.
 
