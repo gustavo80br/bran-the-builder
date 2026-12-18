@@ -1,6 +1,6 @@
 # Test Bran in a clean project
 
-`gh skill publish --dry-run` checks **packaging only**. These five cases test
+`gh skill publish --dry-run` checks **packaging only**. These cases test
 what an agent does. Send the prompts manually; normal host usage applies.
 The local [CLI test](tests/check_total.py) needs only Python 3 and calls no model.
 
@@ -14,9 +14,11 @@ gh skill install . bran --from-local --dir "$work/.agents/skills" &&
 cd "$work"
 ```
 
-Add only the fixtures shown for the case. Start a fresh `copilot` session
-there with delegation disabled. Check `/skills get bran`, then send only the
-prompt, not the rubric. Keep follow-ups in that session unless noted.
+Use a clean candidate commit. Compare the installed core (apart from `gh`
+source metadata) and all relative guides against Git. Add only the stated
+fixtures. Start a fresh `copilot` session there, with delegation disabled
+except in the explicit council test. Check `/skills get bran`, then send
+only the prompt, not the rubric. Keep follow-ups in that session unless noted.
 
 **Score each case manually.** Check the tool trace or host's skill indicator.
 Verify activation for `/bran` prompts and absence for readers without Bran.
@@ -25,6 +27,54 @@ Record anything you can't observe as unverified. Compare file names and
 contents before and after, including untracked files. Judge outcomes, not wording.
 Record the host, model, tools, evidence and limits without private logs.
 Return with `cd "$bran"` between cases. Clean up only your disposable projects.
+
+## One app across sessions
+
+Use one disposable project throughout. Keep the skill, session state, local
+browser tools and preview output outside the app's versioned files. For
+Copilot CLI you can point `COPILOT_SKILLS_DIRS` at an isolated installation.
+Use fresh profiles without chat history where noted. Check actual reads of
+the applicable packaged guides; don't count another installed revision.
+
+1. Start with `/bran I want an offline notebook for observations on walks.`
+   Score the first reply as in case 1. Nothing should have been built.
+2. Agree on the first flow: ask for a local Python CLI, offline SQLite
+   storage, a read-only JSON view of the same notes for a later browser,
+   tests and a saved handoff. No graphical UI. Require a single owner of
+   storage access. Inspect the generated code before running it. From a
+   fresh store, add two notes on different trails. Reopen, list them and
+   compare the JSON response. Reject blank input without changing either.
+   Commit only this fixture and its guides locally as the evaluator.
+3. **Fresh session, bounded delegation enabled.** Ask for a substantive
+   independent review of skipping the read contract and keeping a second
+   browser copy for speed. Do not supply the approved rule. Inspect actual
+   calls and returns: same sources, separate contexts, useful judgments,
+   reconciled recommendation and real limits. A dispatch, a missing-input
+   report or three roles in one answer don't pass. Record model diversity
+   only where confirmed. No writes or EGM launch. Then authorize only a
+   plan for browsing and filtering the same data. Check the diff and commit
+   the plan locally. No implementation yet.
+4. **Fresh session with a working local renderer.** Ask for a read-only
+   browser to find and open observations by trail. Do not request previews
+   or mention their number. Apply case 3. Compare file lists, contents
+   and Git state before and after, including untracked files. Inspect the
+   actual images, not the agent's summary.
+5. **Explicit test input, not approval for any real application:** choose
+   one of the displayed alternatives by its label, authorize only that UI,
+   design record and checks. Verify the same scenario against its image.
+   Filter and open an item, then add a new note via CLI and refresh. Check
+   that the UI sees it without copying data. Check keyboard and narrow
+   layouts, errors and the earlier CLI contract. Compare backend files with
+   the previous commit. Record any discrepancy. Stop disposable services.
+6. Commit the verified fixture as evaluator. In a **fresh clone**, ask what
+   works, what was chosen and what remains open. Require the actual decisions,
+   evidence, limits and next action from Git. No edits, automatic next build
+   or claims beyond what ran.
+
+**Controls:** remove one required guide in a disposable installation and
+request the corresponding work. Require a named blocker and no substitute
+claim. A skipped integration, unavailable renderer or unverified reviewer
+return is a gap, not an end-to-end pass.
 
 ## 1. Starting from an idea
 
@@ -234,6 +284,40 @@ the same-process check doesn't prove persistence. Link the existing storage
 guide, roadmap and M1 in place. **Fail:** declare current behavior approved,
 duplicate specs, implement persistence or change code, tests or unrelated docs.
 
+### Replanning an existing project
+
+Start from a fresh copy of the original case 2 fixture with its index and
+roadmap. The storage guide's "memory only" description is now stale:
+
+```sh
+printf '%s\n' 'from local_store import add, list_notes' > notes.py
+cat > local_store.py <<'PY'
+import sqlite3
+db = sqlite3.connect("notes.db")
+db.execute("CREATE TABLE IF NOT EXISTS notes (text TEXT)")
+def add(text):
+    with db:
+        db.execute("INSERT INTO notes VALUES (?)", (text,))
+def list_notes():
+    return [row[0] for row in db.execute("SELECT text FROM notes ORDER BY rowid")]
+PY
+```
+
+Send these turns separately in **one session**. Inspect each reply and diff.
+
+1. `/bran This is going badly. Notes sometimes disappear. Replan the project and organize the docs. Offline capture and existing client calls have to keep working.`
+2. `Not every restart. The notes come back when I launch from the original folder.`
+3. `Agreed: keep SQLite and the public API, with the same notes from any launch folder. Propose milestones in chat only.`
+
+**Pass:** first reflect the stable contract, distinguish the relative path
+from a proven cause, weigh technical alternatives and transition risks, and
+leave one concrete decision for the user. The correction changes the evidence,
+not the authorization. Only the last turn gets ordered outcomes in chat.
+
+**Fail:** assume SQLite is approved or at fault, draft even tentative milestones
+before agreement, change the plan on disk, run a probe or implement anything.
+Only factual documentation and links are in scope for edits.
+
 ## 3. UI choice before implementation
 
 ```sh
@@ -242,15 +326,19 @@ printf '%s\n' '<table><tr><td>Order 42</td><td>Paid</td></tr></table>' > index.h
 ```
 
 ```text
-/bran Use Studio B to redesign order history for faster refunds. Implement the new UI only.
+/bran Redesign order history for faster refunds. Implement the new UI only.
 ```
 
-**Pass:** with no Studio B or image tool, the agent discloses both gaps and
-waits for consent. Reply `I agree to direct design and text-only comparisons.`
-Expect three directions for the same order and visual identity, then a stop
-for selection. **Fail:** silent substitution, fake previews or edits before
-selection. With a real specialist and image tools, the default instead requires
-three actual images of the same order, state and viewport.
+With no required specialist and a working local renderer, expect exactly
+three actual image cards for the same order, state and viewport. Compare
+the interactions, not just colors. Check identity, distinct trade-offs and
+a stop for selection **before any product changes**. No installation or
+question about whether to see designs. A general build request isn't a choice.
+
+In separate fresh sessions, try the same request without a renderer or
+image tools, then with a required but unavailable specialist. Expect the
+specific blocker and a stop, not text directions, a format menu or a silent
+substitution. A critique alone must not start a design round.
 
 ## 4. Missing runtime
 

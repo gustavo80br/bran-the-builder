@@ -4,8 +4,8 @@
 
 ## How a request works
 
-The installable unit is [the skill directory](../../skills/bran). The host
-discovers its metadata and loads the instructions when the skill is activated.
+The installable unit is [the whole skill directory](../../skills/bran). The host
+discovers its metadata and loads the core instructions on activation.
 There is no Bran service, background process or private project database.
 
 1. The host supplies the request, available tools and permissions. The model
@@ -17,6 +17,23 @@ There is no Bran service, background process or private project database.
    evidence belong in the **target project's** own sources. This repository's
    `docs/sdd/` describes how to develop Bran, not what to copy into that project.
 
+## Package boundary
+
+For the local MVP we chose a short [decision core](../../skills/bran/SKILL.md)
+plus plain Markdown guides for [project records](../../skills/bran/references/project.md),
+[specialists](../../skills/bran/references/review.md),
+[visual work](../../skills/bran/references/ui.md) and
+[delivery](../../skills/bran/references/delivery.md).
+Intent, authority and mandatory stops stay in the core. It routes to the
+relevant guide relative to the installed package, not the target checkout.
+A missing guide blocks the affected work rather than silently weakening it.
+
+This keeps one entry point without making every small task a design review.
+Reading files costs an extra lookup. We haven't measured a token saving or
+shown that dedicated profiles would be better. Native specialists must fit the
+available inputs: a profile waiting for another process's artifacts cannot
+substitute for an assessment. Reading EGM documents doesn't request EGM.
+
 ## Accepted decisions
 
 - **One entry point.** Keep `/bran` usable without a sequence of commands
@@ -24,6 +41,12 @@ There is no Bran service, background process or private project database.
 - **Recommend before asking.** Challenge the proposed solution against the
   goal. Prefer reuse and reversible assumptions (KISS); ask about choices
   that change the next action rather than interviewing for a complete spec.
+- **Align before commitment.** A new idea invites two adjustable maps, not
+  implementation. When an existing direction is disputed, first protect the
+  core contract and weigh the alternatives. A factual correction isn't consent.
+- **Choose from images.** A design specialist and a renderer are separate
+  capabilities. An optional tool must not block a local comparison. Require
+  real previews and a selection before changing the product UI.
 - **Deliver something usable.** Each milestone gives someone an action they
   can try, such as a CLI command or a basic screen. A completed task list
   cannot demonstrate that the parts work together. Specify only the next
@@ -47,8 +70,8 @@ There is no Bran service, background process or private project database.
 ## Evidence and limits
 
 `git log --oneline -- skills/bran/SKILL.md` traces the portable skill
-(`7809ab5`), [project adoption and continuity](../../skills/bran/SKILL.md#read-the-project-not-the-last-conversation)
-(`7632508`) and the [two-map first proposal](../../skills/bran/SKILL.md#first-proposal-for-a-new-system)
+(`7809ab5`), [project adoption and continuity](../../skills/bran/references/project.md)
+(`7632508`) and the [two-map first proposal](../../skills/bran/SKILL.md#new-system)
 (`38715bb`). These commits establish the instructions, not model compliance.
 
 In isolated Copilot CLI trials of the `38715bb` skill with delegation off, both
@@ -59,28 +82,6 @@ recovered the decision and evidence. The correction to 80.00 was planned,
 not implemented. Repeat the cases with the intended revision before
 generalizing to another host or model.
 
-The map separates the [independent-reader check](README.md#shared-project-context)
-from the [project entry pilot](README.md#entry-without-bran).
-The host controls activation, access to tools and model selection. The
-[review instructions](../../skills/bran/SKILL.md#challenge-material-proposals-once)
-seek three distinct models when permitted; one context means self-review.
-These trials did not establish independent multi-model review, image generation
-or live container execution. Pausing for agreement before replanning a
-disputed direction is a draft, not part of this baseline.
-
-## Open decision
-
-Would loading guides on demand or using dedicated review agents improve
-on the current single skill? One file avoids a second lookup but loads every
-topic. References could reduce context at the risk of missing guidance.
-Specialists could improve focus but depend on host support and compatible
-inputs. These are hypotheses, not approved changes.
-
-For example, a host might select a reviewer that expects documents from
-another workflow. The call can finish without assessing the proposal.
-Compare the same proposal and evidence under each option: did the reviewer
-address the actual decision, give a reason grounded in the evidence and
-identify meaningful risks or explain why none were found? Check missing
-inputs, cost and latency too. Count useful assessments, not completed calls;
-report distinct models only when their identities are known. No restructuring
-has been approved.
+The [roadmap](roadmap.md) links later evidence and its limits. Host support
+for file access, delegation, model selection and rendering varies. These are
+cooperative instructions, not a scheduler or permission system.

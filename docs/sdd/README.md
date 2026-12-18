@@ -7,21 +7,19 @@ should be able to pick up that work from Git without the originating chat.
 
 ## Where we stand
 
-- **Baseline:** `38715bb` is the last verified published and installed skill.
-  `8baa0e2` added this engineering map locally. New local commits do not
-  update GitHub or installed copies. See [architecture](architecture.md).
-- **Verified locally:** [project entry without Bran](#entry-without-bran),
-  building on the [shared context check](#shared-project-context) in `6932d53`.
-  No further milestone is approved. The finance roadmap is a user example.
-- **Open decision:** [where should guidance and reviews live?](architecture.md#open-decision)
-  The choice is about internal structure, not adding user commands.
+- **Product status:** see [Bran's roadmap and evidence](roadmap.md). The
+  finance app in the user guide illustrates the method, not this roadmap.
+- **Distribution:** `38715bb` is the last verified published and installed
+  baseline. Local Git changes do not update GitHub or installed copies.
+- **Decision:** [one core with on-demand guides](architecture.md#package-boundary).
+  The host supplies tools. No dedicated agent suite or plugin is required.
 
 ## Which source to use
 
 | Question | Current source |
 | --- | --- |
-| Who is Bran for and what is in scope? | This map owns product intent, current work and outcome evidence. |
-| What rules apply and why? | [Accepted decisions](architecture.md#accepted-decisions), including how to judge a specialist's contribution. [Open options](architecture.md#open-decision) are not policy. |
+| Who is Bran for and what is in scope? | This map owns product intent. The [roadmap](roadmap.md) tracks outcomes, checks and gaps. |
+| What rules apply and why? | [Accepted decisions](architecture.md#accepted-decisions), including how to judge a specialist's contribution. |
 | How does a new session find these guides? | [Root instructions](../../AGENTS.md) point here. They do not load the skill or grant write access. |
 | How do I install or use Bran? | [User guide](../../README.md). Examples illustrate the workflow, not test results. |
 | What does the host load on activation? | [Skill](../../skills/bran/SKILL.md). Inspect the revision under test. This map isn't bundled with it. |
@@ -42,9 +40,9 @@ its setup or create a second guide to satisfy a filename requirement. Offer
 the current reference or a scoped excerpt; propose an adapter if needed.
 
 With permission, update only the source that owns the topic. Link an agreed
-outcome above and keep its scope, acceptance check and review evidence here
-or in its existing spec. Record gaps there too: note the revision, expected
-and observed results, limits and next action. If the outcome is unclear,
+outcome from the roadmap and keep its scope, acceptance check and review
+evidence there or in its existing spec. Record gaps there too: note the
+revision, expected and observed results, limits and next action. If unclear,
 propose where the finding belongs instead of starting a log. Editing docs,
 changing host instructions or settings, committing and publishing each need
 their own authorization.
