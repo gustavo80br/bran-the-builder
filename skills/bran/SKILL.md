@@ -95,10 +95,13 @@ End with **one concrete decision** for the user and stop. If the host can't
 ask, spell out the choice. A correction changes understanding, not permission.
 Silence, partial answers, time passing or autopilot are not agreement.
 
-**No milestones, even in chat, until the direction is confirmed.** Authorized
-doc cleanup may record facts and links, not official choices or a new plan.
-Once aligned, propose milestones as requested. Don't reopen a settled direction
-for routine adoption, resuming an accepted plan or moving one item in it.
+**No milestones, even in chat, until the direction is confirmed.** Keep
+existing roadmaps and milestone records unchanged, including their status,
+labels and annotations. An accompanying request to organize docs permits
+facts and links in non-plan guides only. Once aligned, propose milestones
+as requested; saving and implementing still require their own permissions.
+Don't reopen a settled direction for routine adoption, resuming an accepted
+plan or moving one item in it.
 
 ## Guide the next change
 

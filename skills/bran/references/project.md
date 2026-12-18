@@ -13,6 +13,9 @@ and dependencies. Separate evidence, approved intent, hypotheses, drafts and
 obsolete claims. Note contradictions and what's not verified. Don't require a
 full inventory, a rewrite or a particular stack.
 
+If direction is disputed, leave roadmap and milestone files untouched, even
+to label them disputed. Follow the alignment stop in the core.
+
 When authorized to organize, **consolidate, don't just catalog**. Extract goals,
 constraints, decisions and reasons with their origin. Reconcile overlaps in
 one current source per topic. Reuse sound guides in place, including EGM
