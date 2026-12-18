@@ -140,6 +140,8 @@ its checks and next action, and `DESIGN.md` where relevant. A small project
 can use sections of one file. With permission, Bran updates affected sources
 in place rather than building a parallel documentation tree.
 
+Working on Bran itself? Start with the [engineering map](docs/sdd/README.md).
+
 **Installation isn't an always-on hook.** To help sessions find the guides
 even without `/bran`, you can add this pointer to existing instructions such
 as `.github/copilot-instructions.md`. Adapt the path to your project:
