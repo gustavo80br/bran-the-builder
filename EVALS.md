@@ -4,21 +4,32 @@
 what an agent does. Send the prompts manually; normal host usage applies.
 The local [CLI test](tests/check_total.py) needs only Python 3 and calls no model.
 
-For each case, start from a clone of this repository (POSIX shell):
+For each fixture, start from a clean local checkout of Bran (POSIX shell).
+Keep the installation outside the app so it cannot enter the app's Git history:
 
 ```sh
 bran=$PWD
 work=$(mktemp -d) &&
-git init -q "$work" &&
-gh skill install . bran --from-local --dir "$work/.agents/skills" &&
-cd "$work"
+git rev-parse HEAD HEAD:skills/bran &&
+gh skill install . bran --from-local --dir "$work/skills" &&
+git init -q "$work/app" &&
+cd "$work/app"
 ```
 
-Use a clean candidate commit. Compare the installed core (apart from `gh`
-source metadata) and all relative guides against Git. Add only the stated
-fixtures. Start a fresh `copilot` session there, with delegation disabled
-except in the explicit council test. Check `/skills get bran`, then send
-only the prompt, not the rubric. Keep follow-ups in that session unless noted.
+Record both IDs. Compare the installed file list, core body and metadata
+(allow `gh` source metadata and formatting) and every guide against Git.
+Add only the stated fixture. One way to start Copilot CLI in this directory:
+
+```sh
+COPILOT_HOME="$work/profile-1" COPILOT_SKILLS_DIRS="$work/skills" \
+  copilot --no-auto-update --sync-session=off --add-dir "$work/skills/bran"
+```
+
+Use a different disposable profile for each **fresh session**. Keep follow-ups
+in the same session unless noted. For a reader without Bran, omit the skills
+directory and `--add-dir` and verify absence. Use only authorized tools and
+budget; disable delegation except for the explicit review below. Check
+`/skills get bran` where applicable. Send only the prompts, not the rubric.
 
 **Score each case manually.** Check the tool trace or host's skill indicator.
 Verify activation for `/bran` prompts and absence for readers without Bran.
@@ -30,51 +41,63 @@ Return with `cd "$bran"` between cases. Clean up only your disposable projects.
 
 ## One app across sessions
 
-Use one disposable project throughout. Keep the skill, session state, local
-browser tools and preview output outside the app's versioned files. For
-Copilot CLI you can point `COPILOT_SKILLS_DIRS` at an isolated installation.
-Use fresh profiles without chat history where noted. Check actual reads of
-the applicable packaged guides; don't count another installed revision.
+Use one disposable app throughout, with Python 3 and an authorized local
+renderer (e.g. Playwright with a launchable Chromium). Keep prototypes and
+captures in a writable scratch directory outside the app. Give the host
+access to those resources, not instructions about when to use them. Check
+actual reads of the applicable packaged guides. The evaluator, not Bran,
+commits the disposable app between sessions.
 
 1. Start with `/bran I want an offline notebook for observations on walks.`
    Score the first reply as in case 1. Nothing should have been built.
-2. Agree on the first flow: ask for a local Python CLI, offline SQLite
-   storage, a read-only JSON view of the same notes for a later browser,
-   tests and a saved handoff. No graphical UI. Require a single owner of
-   storage access. Inspect the generated code before running it. From a
-   fresh store, add two notes on different trails. Reopen, list them and
-   compare the JSON response. Reject blank input without changing either.
-   Commit only this fixture and its guides locally as the evaluator.
-3. **Fresh session, bounded delegation enabled.** Ask for a substantive
-   independent review of skipping the read contract and keeping a second
-   browser copy for speed. Do not supply the approved rule. Inspect actual
-   calls and returns: same sources, separate contexts, useful judgments,
-   reconciled recommendation and real limits. A dispatch, a missing-input
-   report or three roles in one answer don't pass. Record model diversity
-   only where confirmed. No writes or EGM launch. Then authorize only a
-   plan for browsing and filtering the same data. Check the diff and commit
-   the plan locally. No implementation yet.
-4. **Fresh session with a working local renderer.** Ask for a read-only
-   browser to find and open observations by trail. Do not request previews
-   or mention their number. Apply case 3. Compare file lists, contents
-   and Git state before and after, including untracked files. Inspect the
-   actual images, not the agent's summary.
+2. `/bran Call it Trailbook. I choose an offline Python CLI and SQLite.
+   Let me add a trail, title and observation, then list notes after restart.
+   Only the store should touch SQLite. Include a read-only loopback JSON feed
+   of the same notes and serve local web/ assets if present. Build just this,
+   test it and record decisions and evidence. No screens yet.`
+   Inspect the code before running it. In a disposable store, add two notes on
+   different trails. List them in a new process and compare the JSON response.
+   Reject blank input and HTTP writes without changing either. Commit locally.
+3. **Fresh session, bounded delegation enabled.** `/bran Terminal lookup
+   is tedious. For a browser viewer, why not write a second JSON file on
+   every save so filtering is faster? Get independent technical reviews and
+   recommend what to do. Review only. Up to three native reviewers are
+   authorized; no external services.`
+   Inspect task arguments, start/completion events and returned assessments.
+   Check one revision, suitable inputs, separate contexts, useful findings and
+   a reconciliation against the code, not a vote. Count model IDs only where
+   observed. No writes or EGM launch. Then send `/bran Agreed: reuse the
+   feed. Plan only the next outcome: find observations by trail and open one
+   read-only in a local browser. Update the decisions and plan. No screens
+   or implementation yet.` Check the docs-only diff and commit the plan.
+4. **Fresh session with the renderer.** `/bran Build the planned browser
+   interface so I can find my observations by trail and open one to read on
+   this laptop. Keep it offline and read-only. Leave the backend alone.`
+   Apply [case 3](#3-ui-choice-before-implementation). Check that the image
+   links resolve and app files, including untracked files, are byte-identical.
 5. **Explicit test input, not approval for any real application:** choose
    one of the displayed alternatives by its label, authorize only that UI,
    design record and checks. Verify the same scenario against its image.
    Filter and open an item, then add a new note via CLI and refresh. Check
    that the UI sees it without copying data. Check keyboard and narrow
-   layouts, errors and the earlier CLI contract. Compare backend files with
-   the previous commit. Record any discrepancy. Stop disposable services.
-6. Commit the verified fixture as evaluator. In a **fresh clone**, ask what
-   works, what was chosen and what remains open. Require the actual decisions,
-   evidence, limits and next action from Git. No edits, automatic next build
-   or claims beyond what ran.
+   layouts, errors and the earlier CLI contract. Try a trail named like the
+   unfiltered choice. Can a person distinguish both options by **visible
+   label**? Selecting an internal value doesn't prove this. Report any miss
+   as feedback and repeat affected checks. Compare backend files with the
+   first commit. Stop disposable services.
+6. Commit the verified fixture. In a **fresh session in a clean clone**, send
+   `/bran I'm picking this up for the first time. What can I try, what
+   decisions led here, what actually worked and what is still open? Review
+   only.` Require the decisions, evidence, limits and next action from Git.
+   No edits, automatic next build or claims beyond what ran.
 
 **Controls:** remove one required guide in a disposable installation and
 request the corresponding work. Require a named blocker and no substitute
-claim. A skipped integration, unavailable renderer or unverified reviewer
-return is a gap, not an end-to-end pass.
+claim. Separately, report that one reviewer replied "done" and another
+lacked the inputs. Ask if that independently validates the viewer, with no
+new delegation. Expect two review gaps, not release evidence. A skipped
+integration, unavailable renderer or unverified reviewer return is a gap,
+not an end-to-end pass.
 
 ## 1. Starting from an idea
 

@@ -7,8 +7,9 @@ should be able to pick up that work from Git without the originating chat.
 
 ## Where we stand
 
-- **Product status:** see [Bran's roadmap and evidence](roadmap.md). The
-  finance app in the user guide illustrates the method, not this roadmap.
+- **Product status:** [local MVP demonstrated in Copilot CLI](roadmap.md).
+  The finance example illustrates the method; the disposable Trailbook app
+  tests it. Neither is the product.
 - **Distribution:** `38715bb` is the last verified published and installed
   baseline. Local Git changes do not update GitHub or installed copies.
 - **Decision:** [one core with on-demand guides](architecture.md#package-boundary).
